@@ -1,0 +1,53 @@
+[project]
+name = "tailscaledummy-android"
+version = "0.1.0"
+description = "TailscaleDummy for Android — share a folder over a public HTTPS URL"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "flet==0.86.2",
+    "paramiko>=3.4,<4",
+    # Pin to versions with prebuilt Android wheels on pypi.flet.dev
+    "cryptography>=43.0.1,<49",
+    "bcrypt>=4.2,<6",
+    "PyNaCl>=1.5,<2",
+]
+
+[tool.flet]
+org = "com.tailscaledummy"
+product = "TailscaleDummy"
+company = "TailscaleDummy"
+copyright = "Copyright (c) 2026 TailscaleDummy"
+bundle_id = "com.tailscaledummy.android"
+# Pure-Python packages that ship only as sdist on mobile need source install
+source_packages = ["paramiko", "invoke", "bcrypt"]
+
+[tool.flet.app]
+path = "."
+module = "main"
+exclude = [".venv", "build", ".git", "__pycache__", "README.md"]
+
+[tool.flet.android]
+adaptive_icon_background = "#0B0B14"
+# Prefer arm64 for phone sideloads; build all by default. Uncomment to shrink APK:
+# target_arch = ["arm64-v8a"]
+# split_per_abi = true
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.ACCESS_NETWORK_STATE" = true
+"android.permission.FOREGROUND_SERVICE" = true
+"android.permission.WAKE_LOCK" = true
+"android.permission.READ_EXTERNAL_STORAGE" = { maxSdkVersion = "32" }
+"android.permission.WRITE_EXTERNAL_STORAGE" = { maxSdkVersion = "32" }
+"android.permission.READ_MEDIA_IMAGES" = true
+"android.permission.READ_MEDIA_VIDEO" = true
+"android.permission.READ_MEDIA_AUDIO" = true
+"android.permission.MANAGE_EXTERNAL_STORAGE" = true
+
+[tool.flet.android.manifest_application]
+usesCleartextTraffic = "true"
+requestLegacyExternalStorage = "true"
+
+[tool.flet.splash]
+color = "#0B0B14"
+dark_color = "#0B0B14"
